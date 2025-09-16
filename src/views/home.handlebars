@@ -1,0 +1,10 @@
+<h1>Productos (Home)</h1>
+<ul>
+  {{#each products}}
+    <li>
+      <strong>{{this.title}}</strong> - ${{this.price}}
+      <a href="/products/{{this._id}}">Ver</a>
+    </li>
+  {{/each}}
+</ul>
+<p><a href="/realtimeproducts">Ver en tiempo real</a> | <a href="/products">Listado con paginación</a></p>
