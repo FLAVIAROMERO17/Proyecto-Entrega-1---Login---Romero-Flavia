@@ -8,10 +8,12 @@ const { passport } = require('../config/passport');
 const JWT_SECRET = process.env.JWT_SECRET || 'secret_default_value';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '1h';
 
+const UserDTO = require('../dto/UserDTO');
+
 // Register
 router.post('/register', async (req, res) => {
   try {
-    const { first_name, last_name, email, age, password } = req.body;
+    const { first_name, last_name, email, age, password, role } = req.body;
     if (!first_name || !last_name || !email || !password) {
       return res.status(400).json({ error: 'Faltan campos requeridos' });
     }
@@ -24,7 +26,8 @@ router.post('/register', async (req, res) => {
       last_name,
       email: email.toLowerCase(),
       age,
-      password // será hasheada por pre('save')
+      password, // será hasheada por pre('save')
+      role
     });
 
     await user.save();
@@ -66,9 +69,9 @@ router.post('/login', (req, res, next) => {
 
 // Current -> valida JWT y devuelve info
 router.get('/current', passport.authenticate('jwt', { session: false }), (req, res) => {
-  // passport attached user to req.user (populated in jwt strategy)
   if (!req.user) return res.status(401).json({ error: 'Token inválido' });
-  res.json({ user: req.user });
+  const dto = new UserDTO(req.user);
+  res.json({ user: dto });
 });
 
 module.exports = router;

@@ -1,4 +1,4 @@
-// src/config/passport.js
+
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const { Strategy: JWTStrategy, ExtractJwt } = require('passport-jwt');

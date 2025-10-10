@@ -1,4 +1,4 @@
-// src/models/User.js
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
@@ -11,7 +11,9 @@ const userSchema = new mongoose.Schema({
   age:        { type: Number, default: 0 },
   password:   { type: String, required: true },
   cart:       { type: mongoose.Schema.Types.ObjectId, ref: 'Cart' },
-  role:       { type: String, default: 'user', enum: ['user','admin'] }
+  role:       { type: String, default: 'user', enum: ['user','admin'] },
+  resetPasswordToken: { type: String }, // hashed token
+  resetPasswordExpires: { type: Date }
 }, { timestamps: true });
 
 // Antes de guardar, hasheamos la password si cambió
